@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Merci pour ton achat — La famille</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:24px;line-height:1.55;color:#1c1c28}
+.cle{display:flex;gap:8px;align-items:center;background:#f4f3ff;border:2px solid #5b4bdb;border-radius:10px;padding:12px 16px;font-family:ui-monospace,monospace;font-size:1.05rem;word-break:break-all}
+button{background:#5b4bdb;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:1rem;cursor:pointer}
+ol li{margin:.4rem 0}
+.note{background:#f4f3ff;border-radius:8px;padding:12px 16px}
+.cache{display:none}
+</style>
+</head>
+<body>
+<h1>Merci, ton achat est confirmé 🎉</h1>
+<div id="avec" class="cache">
+<p>Voici ta <strong>clé de licence</strong>. Garde-la : elle active La famille sur ton PC.</p>
+<div class="cle"><span id="cle"></span><button id="copier" type="button">Copier</button></div>
+<p id="ok" aria-live="polite"></p>
+</div>
+<div id="sans" class="cache">
+<div class="note">Ta clé de licence t'est aussi envoyée par e-mail par notre vendeur officiel (Dodo Payments). Cherche aussi dans tes courriers indésirables.</div>
+</div>
+<h2>Et maintenant</h2>
+<ol>
+<li>Installe La famille et ouvre l'écran <strong>Mon compte</strong>.</li>
+<li>Colle ta clé dans « Clé de licence » puis valide.</li>
+<li>Tes frères sont prêts à travailler. Rappel : La famille utilise <strong>ton propre abonnement Claude</strong>.</li>
+</ol>
+<p>Un souci ? Réponds à l'e-mail de confirmation, nous t'aidons.</p>
+<script>
+(function () {
+  var cle = new URLSearchParams(location.search).get('license_key');
+  var ok = cle && /^[A-Za-z0-9-]{8,80}$/.test(cle);
+  document.getElementById(ok ? 'avec' : 'sans').className = '';
+  if (!ok) return;
+  document.getElementById('cle').textContent = cle;
+  document.getElementById('copier').onclick = function () {
+    var fin = function (m) { document.getElementById('ok').textContent = m; };
+    if (navigator.clipboard) navigator.clipboard.writeText(cle).then(function () { fin('Clé copiée.'); }, function () { fin('Sélectionne la clé et copie-la (Ctrl+C).'); });
+    else fin('Sélectionne la clé et copie-la (Ctrl+C).');
+  };
+})();
+</script>
+</body>
+</html>
