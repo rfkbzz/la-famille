@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La famille by IN26BLE — une équipe d'agents Claude qui travaille pour toi</title>
-<meta name="description" content="Fais travailler plusieurs agents Claude en équipe sur ton PC, avec TON abonnement Claude. Essai gratuit 7 jours, puis à partir de 9 €/mois.">
+<meta name="description" content="Fais travailler plusieurs agents Claude en équipe sur ton PC, avec TON abonnement Claude. Essai gratuit 14 jours, sans carte, puis à partir de 9 €/mois.">
 <style>
 body{font-family:system-ui,sans-serif;max-width:860px;margin:0 auto;padding:24px;line-height:1.55;color:#1c1c28}
 h1{font-size:2rem}h2{margin-top:2.2rem}
@@ -15,12 +15,15 @@ h1{font-size:2rem}h2{margin-top:2.2rem}
 .btn{display:inline-block;background:#5b4bdb;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none}
 .note{background:#f4f3ff;border-radius:8px;padding:12px 16px}
 footer{margin-top:3rem;font-size:.9rem;color:#555}
+.telecharger{border:2px solid #5b4bdb;border-radius:12px;padding:18px 20px}
+.petit{font-size:.9rem;color:#555}
+code{background:#f4f3ff;border-radius:4px;padding:1px 5px;word-break:break-all}
 </style>
 </head>
 <body>
 <h1>La famille by IN26BLE</h1>
 <p><strong>Une équipe d'agents Claude qui travaillent ensemble sur ton PC</strong> : chacun son métier, un salon pour se parler, une mémoire qui se garde d'un jour à l'autre, un tableau où tu vois tout.</p>
-<p><a class="btn" href="#formules">Essayer 7 jours gratuitement</a></p>
+<p><a class="btn" href="#telecharger">Essayer 14 jours gratuitement</a></p>
 
 <div class="note"><strong>Important :</strong> La famille utilise <strong>ton propre abonnement Claude</strong> (conditions d'Anthropic). Il n'est pas inclus dans nos formules : tu gardes ton compte Claude, nous fournissons l'équipe, les outils et les mises à jour.</div>
 
@@ -35,7 +38,7 @@ footer{margin-top:3rem;font-size:.9rem;color:#555}
 
 <h2 id="formules">Les formules</h2>
 <div class="grille">
-<div class="carte"><h3>Essai Haiku</h3><div class="prix">Gratuit</div><p>7 jours · 1 frère</p></div>
+<div class="carte"><h3>Essai gratuit</h3><div class="prix">Gratuit</div><p>14 jours · 1 frère · tous les modèles · sans carte</p></div>
 <div class="carte choix"><h3>Abonnement</h3><div class="prix">9 €/mois</div><p>1 frère</p></div>
 <div class="carte"><h3>Frère en plus</h3><div class="prix">+4 €/mois</div><p>par frère supplémentaire</p></div>
 <div class="carte"><h3>Groupe de frères</h3><div class="prix">29 €/mois</div><p>5 frères + bonus</p></div>
@@ -43,10 +46,23 @@ footer{margin-top:3rem;font-size:.9rem;color:#555}
 </div>
 <p>Prix TTC indicatifs ; paiement sécurisé par Dodo Payments (vendeur officiel : TVA et factures gérées par eux). Résiliable à tout moment.</p>
 
+<h2 id="telecharger">Télécharger</h2>
+<div class="telecharger">
+<p><a class="btn" href="https://github.com/rfkbzz/la-famille/releases/latest/download/La-famille-installation.exe">Télécharger pour Windows</a></p>
+<p class="petit">Windows 10 ou 11 · un abonnement Claude · une connexion internet pendant l'installation. L'essai de 14 jours démarre au premier lancement, sans carte.</p>
+<ol>
+<li>Double-clique sur <strong>La-famille-installation.exe</strong>.</li>
+<li>Si Windows affiche « Windows a protégé votre ordinateur » : clique sur <strong>Informations complémentaires</strong> puis <strong>Exécuter quand même</strong>.</li>
+<li>L'installation ajoute ce qui manque (Node.js, Git, Claude Code), sans rien écraser, puis ouvre La famille.</li>
+<li>Connecte ton compte Claude quand on te le demande, puis crée ton premier frère avec <strong>« + Nouveau frère »</strong>.</li>
+</ol>
+<p class="petit">Vérifier le fichier : son empreinte SHA-256 est publiée à côté, dans <a href="https://github.com/rfkbzz/la-famille/releases/latest">la page des versions</a>.</p>
+</div>
+
 <h2>Questions fréquentes</h2>
 <h3>Faut-il un abonnement Claude ?</h3>
 <p>Oui. Les frères fonctionnent avec ton compte Claude et tes limites d'usage. Nous ne revendons pas Claude.</p>
-<h3>Que se passe-t-il à la fin des 7 jours d'essai ?</h3>
+<h3>Que se passe-t-il à la fin des 14 jours d'essai ?</h3>
 <p>Rien n'est prélevé sans ton choix : tu choisis une formule ou l'essai s'arrête.</p>
 <h3>Puis-je résilier ?</h3>
 <p>Oui, à tout moment depuis l'écran « Mon abonnement ». L'accès reste ouvert jusqu'à la fin de la période payée.</p>
