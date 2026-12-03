@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Danke für deinen Kauf — La famille</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:24px;line-height:1.55;color:#1c1c28}
+.cle{display:flex;gap:8px;align-items:center;background:#f4f3ff;border:2px solid #5b4bdb;border-radius:10px;padding:12px 16px;font-family:ui-monospace,monospace;font-size:1.05rem;word-break:break-all}
+button{background:#5b4bdb;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:1rem;cursor:pointer}
+ol li{margin:.4rem 0}
+.note{background:#f4f3ff;border-radius:8px;padding:12px 16px}
+.cache{display:none}
+</style>
+<!-- langues:debut -->
+<link rel="canonical" href="https://rfkbzz.github.io/la-famille/de/merci.html">
+<link rel="alternate" hreflang="fr" href="https://rfkbzz.github.io/la-famille/merci.html">
+<link rel="alternate" hreflang="en" href="https://rfkbzz.github.io/la-famille/en/merci.html">
+<link rel="alternate" hreflang="es" href="https://rfkbzz.github.io/la-famille/es/merci.html">
+<link rel="alternate" hreflang="de" href="https://rfkbzz.github.io/la-famille/de/merci.html">
+<link rel="alternate" hreflang="it" href="https://rfkbzz.github.io/la-famille/it/merci.html">
+<link rel="alternate" hreflang="pt" href="https://rfkbzz.github.io/la-famille/pt/merci.html">
+<link rel="alternate" hreflang="ar" href="https://rfkbzz.github.io/la-famille/ar/merci.html">
+<link rel="alternate" hreflang="x-default" href="https://rfkbzz.github.io/la-famille/merci.html">
+<!-- langues:fin -->
+</head>
+<body>
+<h1>Danke, dein Kauf ist bestätigt 🎉</h1>
+<div id="avec" class="cache">
+<p>Hier ist dein <strong>Lizenzschlüssel</strong>. Bewahr ihn gut auf: Er aktiviert La famille auf deinem PC.</p>
+<div class="cle"><span id="cle"></span><button id="copier" type="button">Kopieren</button></div>
+<p id="ok" aria-live="polite"></p>
+</div>
+<div id="sans" class="cache">
+<div class="note">Deinen Lizenzschlüssel bekommst du außerdem per E-Mail von unserem offiziellen Verkäufer (Dodo Payments). Schau auch in deinem Spam-Ordner nach.</div>
+</div>
+<h2>Und jetzt</h2>
+<ol>
+<li>Installiere La famille und öffne den Bildschirm <strong>Mein Konto</strong>.</li>
+<li>Füg deinen Schlüssel unter „Lizenzschlüssel“ ein und bestätige.</li>
+<li>Deine Brüder sind bereit zur Arbeit. Zur Erinnerung: La famille nutzt <strong>dein eigenes Claude-Abo</strong>.</li>
+</ol>
+<p>Ein Problem? Antworte auf die Bestätigungs-E-Mail, wir helfen dir.</p>
+<script>
+(function () {
+  var cle = new URLSearchParams(location.search).get('license_key');
+  var ok = cle && /^[A-Za-z0-9-]{8,80}$/.test(cle);
+  document.getElementById(ok ? 'avec' : 'sans').className = '';
+  if (!ok) return;
+  document.getElementById('cle').textContent = cle;
+  document.getElementById('copier').onclick = function () {
+    var fin = function (m) { document.getElementById('ok').textContent = m; };
+    if (navigator.clipboard) navigator.clipboard.writeText(cle).then(function () { fin('Schlüssel kopiert.'); }, function () { fin('Markiere den Schlüssel und kopiere ihn (Strg+C).'); });
+    else fin('Markiere den Schlüssel und kopiere ihn (Strg+C).');
+  };
+})();
+</script>
+<!-- selecteur:debut -->
+<style>.langues{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:28px;padding-top:12px;border-top:1px solid #ddd;font-size:.92rem}.langues a[aria-current]{font-weight:700;color:inherit;text-decoration:none}</style>
+<nav class="langues" aria-label="Sprache" translate="no"><a href="../merci.html" hreflang="fr" lang="fr">Français</a><a href="../en/merci.html" hreflang="en" lang="en">English</a><a href="../es/merci.html" hreflang="es" lang="es">Español</a><a href="../de/merci.html" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="../it/merci.html" hreflang="it" lang="it">Italiano</a><a href="../pt/merci.html" hreflang="pt" lang="pt">Português</a><a href="../ar/merci.html" hreflang="ar" lang="ar">العربية</a></nav>
+<!-- selecteur:fin -->
+</body>
+</html>

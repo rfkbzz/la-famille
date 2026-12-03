@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="it" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La famille by IN26BLE — una squadra di agenti Claude che lavora per te</title>
+<meta name="description" content="Fai lavorare più agenti Claude in squadra sul tuo PC, con il TUO abbonamento Claude. Prova gratuita di 14 giorni, senza carta, poi a partire da 9 €/mese.">
+<meta name="theme-color" content="#EEF1F8">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141A2E'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23FFC65C'/%3E%3Ccircle cx='26' cy='30' r='2.6' fill='%23141A2E'/%3E%3Ccircle cx='38' cy='30' r='2.6' fill='%23141A2E'/%3E%3Cpath d='M26 37q6 5 12 0' fill='none' stroke='%23141A2E' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300..800&display=swap">
+<style>
+:root{
+  --encre:#141A2E; --doux:#5A6480;
+  --fond:#EEF1F8;
+  --trait:rgba(20,30,70,.10); --reflet:rgba(255,255,255,.95);
+  --lanterne:#FFC65C; --ambre:#8A5300; --lien:#2F4BD0;
+  --cursive:"Dancing Script","Segoe Script",cursive;
+  --corps:Outfit,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --flou:blur(26px) saturate(1.5);
+  --large:1120px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;color:var(--encre);font:400 17px/1.6 var(--corps);background:var(--fond);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+/* le même fond que le lanceur : clair, avec quatre halos de couleur */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(820px 560px at 12% 0%,rgba(139,123,255,.22),transparent 62%),
+  radial-gradient(760px 540px at 92% 12%,rgba(54,214,180,.20),transparent 60%),
+  radial-gradient(700px 520px at 70% 100%,rgba(255,159,67,.18),transparent 62%),
+  radial-gradient(620px 480px at 8% 96%,rgba(255,122,162,.16),transparent 60%),
+  var(--fond)}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--lien);text-underline-offset:3px}
+a:hover{color:var(--encre)}
+strong{font-weight:650}
+:focus-visible{outline:3px solid #3B6CF6;outline-offset:3px;border-radius:6px}
+.cadre{width:100%;max-width:var(--large);margin:0 auto;padding:0 16px}
+section{padding:44px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* le verre dépoli du logiciel */
+.verre{background:linear-gradient(160deg,rgba(255,255,255,.84),rgba(255,255,255,.54));border:1px solid var(--reflet);border-radius:22px;
+  -webkit-backdrop-filter:var(--flou);backdrop-filter:var(--flou);
+  box-shadow:0 0 0 1px var(--trait),0 18px 44px rgba(40,55,110,.13),inset 0 1px 0 #fff}
+
+/* ---------- boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:700 18px/1.15 var(--corps);letter-spacing:.02em;border-radius:16px;padding:17px 30px 18px;text-align:center;transition:transform .12s,box-shadow .2s,background .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.or{color:#2B1A00;background:linear-gradient(180deg,#FFE3A1,var(--lanterne) 52%,#F2A535);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 5px rgba(255,198,92,.22),0 12px 30px rgba(230,150,30,.35)}
+.btn.or:hover{color:#2B1A00;transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 7px rgba(255,198,92,.3),0 16px 40px rgba(230,150,30,.45)}
+.btn.or:active{transform:scale(.98)}
+.btn.clair{color:var(--encre);background:rgba(255,255,255,.7);box-shadow:0 0 0 1px var(--trait),inset 0 1px 0 #fff,0 8px 22px rgba(40,55,110,.08)}
+.btn.clair:hover{color:var(--encre);background:#fff;transform:translateY(-2px)}
+.btn.petit{font-size:15px;padding:10px 18px 11px;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px rgba(230,150,30,.3)}
+.btn.grand{font-size:21px;padding:20px 38px 21px}
+
+/* ---------- bande du haut ---------- */
+.haut{position:sticky;top:0;z-index:10;padding:10px 0}
+.haut .barre{display:flex;align-items:center;gap:20px;padding:8px 10px 8px 20px;border-radius:18px}
+.marque{display:inline-flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--encre);font:700 30px/1 var(--cursive);white-space:nowrap}
+.marque small{font:400 13px/1 var(--corps);color:var(--doux)}
+.marque small b{font-weight:600;color:var(--encre);letter-spacing:.12em}
+.haut nav{margin-inline-start:auto;display:flex;gap:4px}
+.haut nav a{color:var(--doux);text-decoration:none;font-weight:500;font-size:15.5px;padding:8px 12px;border-radius:10px}
+.haut nav a:hover{color:var(--encre);background:rgba(20,26,46,.06)}
+
+/* ---------- le hero ---------- */
+.hero{padding:44px 0 30px}
+.hero .cadre{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px;align-items:center}
+.hero h1{font:700 clamp(2.05rem,4.6vw,3.5rem)/1.08 var(--corps);letter-spacing:-.015em;text-wrap:balance}
+.hero h1 .nom{display:block;margin-bottom:14px;font:700 clamp(3.2rem,7vw,5rem)/1 var(--cursive);letter-spacing:0}
+.hero h1 .nom small{font:400 17px/1 var(--corps);color:var(--doux);margin-inline-start:12px;white-space:nowrap}
+.hero h1 .nom small b{font-weight:600;color:var(--encre);letter-spacing:.12em}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(255,198,92,.7) 62%,rgba(255,198,92,.7) 92%,transparent 92%)}
+.hero .chapo{margin-top:20px;max-width:34em;font-size:1.16rem;color:var(--doux)}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px}
+.ligne{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;color:var(--doux);font-size:15px}
+.ligne li{display:inline-flex;align-items:center;gap:7px}
+.ligne svg{width:16px;height:16px;flex:none;color:#1A8A52}
+
+.scene{position:relative;display:grid;place-items:center;min-height:340px}
+.scene::before{content:"";position:absolute;width:min(320px,100%);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.95),rgba(255,255,255,.35) 58%,transparent 72%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.7),0 30px 70px rgba(139,123,255,.22),0 0 90px rgba(255,198,92,.35)}
+.scene::after{content:"";position:absolute;bottom:58px;width:130px;height:16px;border-radius:50%;background:rgba(40,55,110,.16);filter:blur(7px)}
+/* DOC : une bande de 16 images de 192 px, jouée image par image */
+.doc{--t:192px;position:relative;z-index:1;width:var(--t);height:var(--t);background:url("../images/doc-content.webp") 0 0/calc(var(--t) * 16) var(--t) no-repeat;animation:doc 2s steps(16) infinite}
+@keyframes doc{to{background-position-x:calc(var(--t) * -16)}}
+.bulle{position:absolute;z-index:2;top:22px;right:4px;padding:9px 16px 10px;border-radius:16px 16px 16px 4px;font-weight:600;font-size:15.5px}
+
+/* ---------- la note ---------- */
+.note{display:flex;gap:16px;align-items:flex-start;padding:20px 24px;border-inline-start:5px solid var(--lanterne)}
+.note svg{width:26px;height:26px;flex:none;margin-top:2px;color:var(--ambre)}
+
+/* ---------- titres de section ---------- */
+.tete{margin-bottom:26px;max-width:40em}
+.tete .sur{display:block;margin-bottom:6px;font-weight:700;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ambre)}
+.tete h2{font:700 clamp(1.7rem,3.4vw,2.4rem)/1.12 var(--corps);letter-spacing:-.01em;text-wrap:balance}
+.tete p{margin-top:8px;color:var(--doux)}
+
+/* ---------- ce que tu obtiens ---------- */
+.atouts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.atout{grid-column:span 2;padding:24px 24px 26px}
+.atout:nth-child(n+4){grid-column:span 3}
+.atout .ico{display:grid;place-items:center;width:48px;height:48px;margin-bottom:16px;border-radius:14px;color:var(--encre);background:var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 18px rgba(40,55,110,.10)}
+.atout .ico svg{width:24px;height:24px}
+.atout h3{font:650 1.18rem/1.2 var(--corps);margin-bottom:6px}
+.atout p{color:var(--doux)}
+
+/* ---------- les formules ---------- */
+.formules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}
+.formule{position:relative;display:flex;flex-direction:column;padding:26px 18px 22px}
+.formule h3{font:600 1.02rem/1.2 var(--corps);color:var(--doux)}
+.formule .prix{margin:10px 0 12px;font:700 2.05rem/1 var(--corps);letter-spacing:-.02em;white-space:nowrap}
+.formule .prix small{font:500 .95rem/1 var(--corps);color:var(--doux);letter-spacing:0}
+.formule p{color:var(--doux);font-size:.98rem;line-height:1.45}
+.formule.choix{background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,244,214,.82));
+  box-shadow:0 0 0 2px var(--lanterne),0 0 0 7px rgba(255,198,92,.24),0 24px 54px rgba(230,150,30,.2),inset 0 1px 0 #fff}
+.formule.choix h3{color:var(--encre)}
+.formule .ruban{position:absolute;top:-13px;inset-inline-start:18px;padding:5px 12px 6px;border-radius:99px;font:700 12px/1 var(--corps);letter-spacing:.08em;text-transform:uppercase;color:#2B1A00;background:linear-gradient(180deg,#FFE3A1,var(--lanterne));box-shadow:0 4px 12px rgba(230,150,30,.35)}
+.sous-formules{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;margin-top:26px}
+.sous-formules p{flex:1 1 380px;color:var(--doux);font-size:.97rem}
+
+/* ---------- télécharger ---------- */
+.telecharger{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;padding:40px;border-radius:28px}
+.telecharger .tete{margin-bottom:22px}
+.petit{color:var(--doux);font-size:.95rem}
+.telecharger .btn{margin-bottom:20px}
+.etapes{counter-reset:e;display:grid;gap:12px}
+.etapes li{counter-increment:e;position:relative;padding-block:15px 16px;padding-inline:64px 18px;border-radius:16px;background:rgba(255,255,255,.62);box-shadow:0 0 0 1px var(--trait),inset 0 1px 0 #fff}
+.etapes li::before{content:counter(e);position:absolute;inset-inline-start:16px;top:14px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-weight:700;color:#2B1A00;background:linear-gradient(180deg,#FFE3A1,var(--lanterne) 60%,#F2A535);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 4px 10px rgba(230,150,30,.3)}
+.empreinte{grid-column:1/-1;padding-top:20px;border-top:1px solid var(--trait)}
+
+/* ---------- questions ---------- */
+.faq{display:grid;gap:12px;max-width:820px}
+.faq details{border-radius:18px;padding:0}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;cursor:pointer;list-style:none;font:600 1.08rem/1.3 var(--corps);border-radius:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;margin-inline-end:4px;border-right:2.5px solid var(--doux);border-bottom:2.5px solid var(--doux);transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.faq details p{padding:0 22px 20px;color:var(--doux)}
+
+/* ---------- pied ---------- */
+footer{padding:26px 0 44px}
+footer .cadre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;font-size:.95rem}
+footer .trait{flex:1 1 100%;height:1px;background:var(--trait);margin-bottom:14px}
+
+@media (max-width:1020px){
+  .formules{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:24px}
+  .formule{grid-column:span 2}
+  .formule:nth-child(n+4){grid-column:span 3}
+}
+@media (max-width:860px){
+  .haut nav{display:none}
+  .haut .btn{margin-inline-start:auto}
+  .hero{padding-top:18px}
+  .hero .cadre{grid-template-columns:1fr;gap:6px}
+  .scene{order:-1;min-height:210px;justify-self:start;width:230px}
+  .scene::before{width:200px}
+  .scene::after{bottom:34px;width:90px}
+  .doc{--t:128px}
+  .bulle{top:8px;right:-70px}
+  .telecharger{grid-template-columns:1fr;gap:26px;padding:30px 26px}
+  .atout,.atout:nth-child(n+4){grid-column:span 3}
+  .atout:last-child{grid-column:1/-1}
+}
+@media (max-width:600px){
+  body{font-size:16.5px}
+  section{padding:32px 0}
+  .haut .barre{padding-inline-start:14px;gap:10px}
+  .marque{font-size:26px}
+  .marque small{display:none}
+  .hero h1 .nom small{display:block;margin:8px 0 0}
+  .btn{font-size:17px;padding:16px 16px 17px}
+  .actions .btn{width:100%}
+  .note{padding:18px;gap:12px}
+  .atouts{grid-template-columns:1fr}
+  .atout,.atout:nth-child(n+4),.atout:last-child{grid-column:auto;display:grid;grid-template-columns:48px 1fr;column-gap:16px;padding:20px}
+  .atout .ico{grid-row:span 2;margin:0}
+  .formules{grid-template-columns:1fr;row-gap:14px}
+  .formule,.formule:nth-child(n+4){grid-column:auto;display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:12px;padding:20px}
+  .formule .prix{margin:0;font-size:1.7rem;text-align:end}
+  .formule p{grid-column:1/-1;margin-top:6px}
+  .formule.choix{margin:10px 0 4px}
+  .sous-formules .btn{width:100%}
+  .telecharger{padding:24px 18px;border-radius:22px}
+  .telecharger .btn{width:100%;font-size:18px;padding:18px 12px 19px}
+  .etapes li{padding-block:14px 15px;padding-inline:58px 14px}
+  .etapes li::before{inset-inline-start:13px}
+  .faq summary{padding:16px 18px}
+  .faq details p{padding:0 18px 18px}
+}
+/* langue (02/12/2026) : sélecteur dans le pied de page ; arabe de droite à gauche */
+.langues{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.92rem}
+.langues a[aria-current]{font-weight:700;color:var(--encre);text-decoration:none}
+[dir=rtl] .bulle{right:auto;left:4px;border-radius:16px 16px 4px 16px}
+[dir=rtl] .faq summary::after{transform:translateY(-3px) rotate(45deg)}
+@media (max-width:860px){[dir=rtl] .bulle{left:-70px;right:auto}}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
+@media (prefers-reduced-motion:reduce){
+  .doc{animation:none}
+  .btn,.faq summary::after{transition:none}
+  .btn:hover{transform:none}
+}
+</style>
+<!-- langues:debut -->
+<link rel="canonical" href="https://rfkbzz.github.io/la-famille/it/">
+<link rel="alternate" hreflang="fr" href="https://rfkbzz.github.io/la-famille/">
+<link rel="alternate" hreflang="en" href="https://rfkbzz.github.io/la-famille/en/">
+<link rel="alternate" hreflang="es" href="https://rfkbzz.github.io/la-famille/es/">
+<link rel="alternate" hreflang="de" href="https://rfkbzz.github.io/la-famille/de/">
+<link rel="alternate" hreflang="it" href="https://rfkbzz.github.io/la-famille/it/">
+<link rel="alternate" hreflang="pt" href="https://rfkbzz.github.io/la-famille/pt/">
+<link rel="alternate" hreflang="ar" href="https://rfkbzz.github.io/la-famille/ar/">
+<link rel="alternate" hreflang="x-default" href="https://rfkbzz.github.io/la-famille/">
+<!-- langues:fin -->
+</head>
+<body>
+
+<header class="haut">
+  <div class="cadre">
+    <div class="barre verre">
+      <a class="marque" href="#haut" aria-label="La famille by IN26BLE, inizio pagina">La famille<small>by <b>IN26BLE</b></small></a>
+      <nav aria-label="Nella pagina">
+        <a href="#obtenir">Cosa ottieni</a>
+        <a href="#formules">Piani</a>
+        <a href="#questions">Domande</a>
+      </nav>
+      <a class="btn or petit" href="#telecharger">Scarica</a>
+    </div>
+  </div>
+</header>
+
+<main id="haut">
+
+<section class="hero">
+  <div class="cadre">
+    <div>
+      <h1><span class="nom">La famille<small>by <b>IN26BLE</b></small></span><span class="sr"> : </span>Una squadra di agenti Claude che lavorano <em>insieme</em> sul tuo PC</h1>
+      <p class="chapo">Ognuno il suo mestiere, un salotto per parlarsi, una memoria che resta da un giorno all'altro, una dashboard dove vedi tutto.</p>
+      <div class="actions">
+        <a class="btn or" href="#telecharger">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+          Prova gratis per 14 giorni
+        </a>
+        <a class="btn clair" href="#formules">Vedi i piani</a>
+      </div>
+      <ul class="ligne">
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Windows 10 o 11</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Prova di 14 giorni</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Senza carta</li>
+      </ul>
+    </div>
+    <div class="scene">
+      <div class="doc" role="img" aria-label="DOC, la mascotte di La famille, che ti saluta"></div>
+      <div class="bulle verre" aria-hidden="true">Ciao! Io sono DOC.</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:14px">
+  <div class="cadre">
+    <div class="note verre">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.2v.1"/></svg>
+      <p><strong>Importante:</strong> La famille usa <strong>il tuo abbonamento Claude</strong> (condizioni di Anthropic). Non è incluso nei nostri piani: tieni il tuo account Claude, noi forniamo la squadra, gli strumenti e gli aggiornamenti.</p>
+    </div>
+  </div>
+</section>
+
+<section id="obtenir">
+  <div class="cadre">
+    <div class="tete">
+      <span class="sur">Nella confezione</span>
+      <h2>Cosa ottieni</h2>
+    </div>
+    <ul class="atouts">
+      <li class="atout verre" style="--c:#FBE0A6">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg></span>
+        <h3>Fratelli autonomi</h3>
+        <p>Fratelli (agenti) che lavorano in autonomia, a cicli, e annotano quello che fanno.</p>
+      </li>
+      <li class="atout verre" style="--c:#BDF0E4">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9.5h18M9 9.5V20"/></svg></span>
+        <h3>Una dashboard</h3>
+        <p>Una dashboard: vedi i progressi, approvi ciò che va approvato.</p>
+      </li>
+      <li class="atout verre" style="--c:#D9D3FF">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9.5 8.5h5.5"/></svg></span>
+        <h3>Una memoria per fratello</h3>
+        <p>Una memoria per fratello: impara, non riparte da zero.</p>
+      </li>
+      <li class="atout verre" style="--c:#C9E2FF">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.500-7.500-4.900-7.500-9.500V6z"/><path d="M8.800 12l2.300 2.300 4.200-4.400"/></svg></span>
+        <h3>Aggiornamenti firmati</h3>
+        <p>Aggiornamenti automatici e firmati finché il tuo abbonamento è attivo.</p>
+      </li>
+      <li class="atout verre" style="--c:#FFD0DE">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11V6.500a1.500 1.500 0 0 1 3 0V11m0-1.500V5a1.500 1.500 0 0 1 3 0v6m0-4a1.500 1.500 0 0 1 3 0v7.500c0 3.600-2.400 6-6 6-2.600 0-4.100-1.200-5.300-3.300L4.200 14.600a1.500 1.500 0 0 1 2.500-1.600L8 14.500"/></svg></span>
+        <h3>Il maestro resti tu</h3>
+        <p>Il maestro resti tu: niente di importante viene pubblicato senza il tuo consenso.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="formules">
+  <div class="cadre">
+    <div class="tete">
+      <span class="sur">Prezzi</span>
+      <h2>I piani</h2>
+      <p>Inizia gratis, poi allarga la famiglia quando vuoi.</p>
+    </div>
+    <div class="formules">
+      <div class="formule verre"><h3>Prova gratuita</h3><div class="prix">Gratis</div><p>14 giorni · 1 fratello · tutti i modelli · senza carta</p></div>
+      <div class="formule verre choix"><span class="ruban">L'essenziale</span><h3>Abbonamento</h3><div class="prix">9 €<small>/mese</small></div><p>1 fratello</p></div>
+      <div class="formule verre"><h3>Fratello in più</h3><div class="prix">+4 €<small>/mese</small></div><p>per ogni fratello aggiuntivo</p></div>
+      <div class="formule verre"><h3>Gruppo di fratelli</h3><div class="prix">29 €<small>/mese</small></div><p>5 fratelli + bonus</p></div>
+      <div class="formule verre"><h3>Ultimate</h3><div class="prix">59 €<small>/mese</small></div><p>10 fratelli + tutti i bonus</p></div>
+    </div>
+    <div class="sous-formules">
+      <p>Prezzi indicativi IVA inclusa; pagamento sicuro tramite Dodo Payments (venditore ufficiale: IVA e fatture gestite da loro). Disdicibile in qualsiasi momento.</p>
+      <a class="btn clair" href="#telecharger">Inizia con la prova gratuita</a>
+    </div>
+  </div>
+</section>
+
+<section id="telecharger">
+  <div class="cadre">
+    <div class="telecharger verre">
+      <div>
+        <div class="tete">
+          <span class="sur">Installazione</span>
+          <h2>Scarica</h2>
+        </div>
+        <a class="btn or grand" href="https://github.com/rfkbzz/la-famille/releases/latest/download/La-famille-installation.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+          Scarica per Windows
+        </a>
+        <p class="petit">Windows 10 o 11 · un abbonamento Claude · una connessione internet durante l'installazione. La prova di 14 giorni parte al primo avvio, senza carta.</p>
+      </div>
+      <ol class="etapes">
+        <li>Fai doppio clic su <strong>La-famille-installation.exe</strong>.</li>
+        <li>Se Windows mostra «Windows ha protetto il PC»: clicca su <strong>Ulteriori informazioni</strong> e poi su <strong>Esegui comunque</strong>.</li>
+        <li>L'installazione aggiunge ciò che manca (Node.js, Git, Claude Code), senza sovrascrivere nulla, poi apre La famille.</li>
+        <li>Collega il tuo account Claude quando ti viene chiesto, poi crea il tuo primo fratello con <strong>«+ Nuovo fratello»</strong>.</li>
+      </ol>
+      <p class="petit empreinte">Verificare il file: la sua impronta SHA-256 è pubblicata accanto, nella <a href="https://github.com/rfkbzz/la-famille/releases/latest">pagina delle versioni</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="cadre">
+    <div class="tete">
+      <span class="sur">Prima di iniziare</span>
+      <h2>Domande frequenti</h2>
+    </div>
+    <div class="faq">
+      <details class="verre" open>
+        <summary>Serve un abbonamento Claude?</summary>
+        <p>Sì. I fratelli funzionano con il tuo account Claude e i tuoi limiti di utilizzo. Non rivendiamo Claude.</p>
+      </details>
+      <details class="verre">
+        <summary>Cosa succede alla fine dei 14 giorni di prova?</summary>
+        <p>Non viene addebitato nulla senza una tua scelta: scegli un piano oppure la prova si ferma.</p>
+      </details>
+      <details class="verre">
+        <summary>Posso disdire?</summary>
+        <p>Sì, in qualsiasi momento dalla schermata «Il mio abbonamento». L'accesso resta aperto fino alla fine del periodo pagato.</p>
+      </details>
+      <details class="verre">
+        <summary>I miei dati?</summary>
+        <p>Il tuo account contiene la tua e-mail e il tuo piano, nient'altro. Il lavoro dei tuoi fratelli resta sul tuo PC. Dettagli nell'<a href="cgu-cgv-rgpd.html">informativa sulla privacy</a>.</p>
+      </details>
+      <details class="verre">
+        <summary>Cosa include il piano Ultimate?</summary>
+        <p>10 fratelli contemporaneamente, più tutti i bonus attuali e futuri.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cadre">
+    <div class="trait"></div>
+    <span class="marque">La famille<small>by <b>IN26BLE</b></small></span>
+    <a href="cgu-cgv-rgpd.html">Condizioni d'uso · Condizioni di vendita · Privacy</a>
+  
+<!-- selecteur:debut -->
+<nav class="langues" aria-label="Lingua" translate="no"><a href="../" hreflang="fr" lang="fr">Français</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../it/" hreflang="it" lang="it" aria-current="page">Italiano</a><a href="../pt/" hreflang="pt" lang="pt">Português</a><a href="../ar/" hreflang="ar" lang="ar">العربية</a></nav>
+<!-- selecteur:fin -->
+</div>
+</footer>
+
+</body>
+</html>
