@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#161B2E">
+<link rel="icon" href="icone.png">
+<title>L'appli La famille</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;padding:max(28px,env(safe-area-inset-top)) 20px 40px;background:#161B2E;color:#ECEFF7;font:17px/1.5 system-ui,sans-serif}
+main{max-width:430px;margin:auto}header{display:flex;align-items:center;gap:16px;margin-bottom:24px}img{width:72px;height:72px;border-radius:18px}h1{font-size:1.6rem;line-height:1.2;margin:0}p{color:#AEB7D3;margin:8px 0}h2{font-size:1.1rem;margin:28px 0 4px}
+.b{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:#F4B13E;color:#161B2E;font-weight:700;font-size:1.05rem;text-decoration:none;margin-top:10px}.b.t{background:#39C6B4}.b:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+details{margin-top:30px;border-top:1px solid #2F3858;padding-top:16px}summary{cursor:pointer;font-weight:600}li{margin:8px 0;color:#AEB7D3}ul{padding-inline-start:20px}[hidden]{display:none}.n{background:#222A45;border-radius:12px;padding:12px 16px;color:#ECEFF7}
+</style>
+</head>
+<body><main>
+<header><img src="icone.png" alt=""><h1 id="h"></h1></header>
+<p class="n" id="note" hidden></p>
+<section id="android">
+<h2 id="e1"></h2><p id="p1"></p><a class="b" id="dl" href="la-famille.apk" download></a>
+<h2 id="e2"></h2><p id="p2"></p><a class="b t" id="co" hidden></a>
+<details><summary id="q"></summary><ul id="l"></ul></details>
+</section>
+</main>
+<script>
+'use strict';
+const T = {
+  fr: ["L'appli La famille", "1. Installe l'appli", "Pour téléphone Android.", "Télécharger l'appli", "2. Connecte-la à ton PC", "Une fois l'appli installée, reviens ici et touche ce bouton.", "Connecter l'appli", "Sur le PC : La famille, onglet Appareils, « Afficher le QR code ». Scanne-le avec l'appareil photo.", "L'installation est bloquée ?", ["« Pour votre sécurité… » : touche Paramètres, active « Autoriser depuis cette source », puis reviens en arrière.", "Samsung, « Bloqueur automatique » : Paramètres, Sécurité et confidentialité, Bloqueur automatique. Désactive-le le temps d'installer, puis réactive-le.", "Google Play Protect : « Plus de détails », puis « Installer quand même ». L'appli n'est pas sur le Play Store, c'est pour ça qu'il prévient."], "L'appli est pour Android. Sur iPhone, Apple interdit d'installer une appli hors de l'App Store : sur le même Wi-Fi que ton PC, ouvre dans Safari le lien affiché sous le QR code.", "Ouvre cette page sur ton téléphone Android."],
+  en: ["The La famille app", "1. Install the app", "For Android phones.", "Download the app", "2. Connect it to your PC", "Once the app is installed, come back here and tap this button.", "Connect the app", "On the PC: La famille, Devices tab, “Show the QR code”. Scan it with the camera.", "Is the installation blocked?", ["“For your security…”: tap Settings, turn on “Allow from this source”, then go back.", "Samsung “Auto Blocker”: Settings, Security and privacy, Auto Blocker. Turn it off while installing, then turn it back on.", "Google Play Protect: “More details”, then “Install anyway”. It warns you because the app isn't on the Play Store."], "The app is for Android. On iPhone, Apple doesn't allow installing an app outside the App Store: on the same Wi-Fi as your PC, open the link shown under the QR code in Safari.", "Open this page on your Android phone."],
+  es: ["La app La famille", "1. Instala la app", "Para teléfonos Android.", "Descargar la app", "2. Conéctala a tu PC", "Con la app instalada, vuelve aquí y toca este botón.", "Conectar la app", "En el PC: La famille, pestaña Dispositivos, «Mostrar el código QR». Escanéalo con la cámara.", "¿La instalación está bloqueada?", ["«Por tu seguridad…»: toca Ajustes, activa «Permitir desde esta fuente» y vuelve atrás.", "Samsung, «Bloqueador automático»: Ajustes, Seguridad y privacidad. Desactívalo para instalar y vuelve a activarlo.", "Google Play Protect: «Más detalles» y «Instalar de todas formas». Avisa porque la app no está en Play Store."], "La app es para Android. En iPhone, Apple no permite instalar apps fuera del App Store: en el mismo Wi-Fi que tu PC, abre en Safari el enlace que aparece bajo el código QR.", "Abre esta página en tu teléfono Android."],
+  de: ["Die App La famille", "1. App installieren", "Für Android-Handys.", "App herunterladen", "2. Mit deinem PC verbinden", "Wenn die App installiert ist, komm hierher zurück und tippe auf diese Taste.", "App verbinden", "Am PC: La famille, Tab „Geräte“, „QR-Code anzeigen“. Mit der Kamera scannen.", "Installation blockiert?", ["„Zu deiner Sicherheit…“: Einstellungen antippen, „Dieser Quelle vertrauen“ aktivieren, dann zurück.", "Samsung „Automatische Sperre“: Einstellungen, Sicherheit und Datenschutz. Zum Installieren ausschalten, danach wieder einschalten.", "Google Play Protect: „Mehr Details“, dann „Trotzdem installieren“. Die Warnung kommt, weil die App nicht im Play Store ist."], "Die App ist für Android. Auf dem iPhone erlaubt Apple keine Apps außerhalb des App Store: Öffne im selben WLAN wie dein PC den Link unter dem QR-Code in Safari.", "Öffne diese Seite auf deinem Android-Handy."],
+  it: ["L'app La famille", "1. Installa l'app", "Per telefoni Android.", "Scarica l'app", "2. Collegala al tuo PC", "Quando l'app è installata, torna qui e tocca questo pulsante.", "Collega l'app", "Sul PC: La famille, scheda Dispositivi, «Mostra il codice QR». Scansionalo con la fotocamera.", "L'installazione è bloccata?", ["«Per la tua sicurezza…»: tocca Impostazioni, attiva «Consenti da questa fonte», poi torna indietro.", "Samsung, «Blocco automatico»: Impostazioni, Sicurezza e privacy. Disattivalo per installare, poi riattivalo.", "Google Play Protect: «Altri dettagli», poi «Installa comunque». Avvisa perché l'app non è sul Play Store."], "L'app è per Android. Su iPhone, Apple non permette app fuori dall'App Store: sullo stesso Wi-Fi del PC, apri in Safari il link sotto il codice QR.", "Apri questa pagina sul tuo telefono Android."],
+  pt: ["A app La famille", "1. Instala a app", "Para telemóveis Android.", "Transferir a app", "2. Liga-a ao teu PC", "Com a app instalada, volta aqui e toca neste botão.", "Ligar a app", "No PC: La famille, separador Dispositivos, «Mostrar o código QR». Lê-o com a câmara.", "A instalação está bloqueada?", ["«Para sua segurança…»: toca em Definições, ativa «Permitir desta fonte» e volta atrás.", "Samsung, «Bloqueador automático»: Definições, Segurança e privacidade. Desativa-o para instalar e volta a ativá-lo.", "Google Play Protect: «Mais detalhes» e «Instalar mesmo assim». Avisa porque a app não está na Play Store."], "A app é para Android. No iPhone, a Apple não permite apps fora da App Store: na mesma Wi-Fi do PC, abre no Safari o link por baixo do código QR.", "Abre esta página no teu telemóvel Android."],
+  ar: ["تطبيق La famille", "1. ثبّت التطبيق", "لهواتف Android.", "تنزيل التطبيق", "2. اربطه بحاسوبك", "بعد تثبيت التطبيق، عُد إلى هنا واضغط هذا الزر.", "ربط التطبيق", "على الحاسوب: La famille، تبويب الأجهزة، «عرض رمز QR». امسحه بالكاميرا.", "هل التثبيت محظور؟", ["«من أجل أمانك…»: اضغط الإعدادات، فعّل «السماح من هذا المصدر»، ثم ارجع.", "سامسونج «الحظر التلقائي»: الإعدادات، الأمان والخصوصية. عطّله أثناء التثبيت ثم أعد تفعيله.", "Google Play Protect: «مزيد من التفاصيل» ثم «التثبيت على أي حال». يظهر التحذير لأن التطبيق ليس على Play Store."], "التطبيق لهواتف Android. على iPhone لا تسمح Apple بالتثبيت خارج App Store: على نفس شبكة Wi-Fi للحاسوب، افتح في Safari الرابط الظاهر تحت رمز QR.", "افتح هذه الصفحة على هاتف Android."],
+};
+const c = (navigator.language || 'fr').slice(0, 2), t = T[c] || T.en, $ = (i) => document.getElementById(i);
+document.documentElement.lang = T[c] ? c : 'en'; if (c === 'ar') document.documentElement.dir = 'rtl';
+document.title = t[0];
+for (const [i, k] of [['h', 0], ['e1', 1], ['p1', 2], ['dl', 3], ['e2', 4], ['co', 6], ['q', 8]]) $(i).textContent = t[k];
+for (const x of t[9]) { const li = document.createElement('li'); li.textContent = x; $('l').append(li); }
+const m = location.hash.match(/^#([a-f0-9]{32}\.[a-f0-9]{64})$/);
+$('p2').textContent = m ? t[5] : t[7];
+if (m) { $('co').hidden = false; $('co').href = 'lafamille-appli://lier/' + m[1]; }
+const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (ios) { $('android').hidden = true; $('note').hidden = false; $('note').textContent = t[10]; }
+else if (!/Android/.test(ua)) { $('note').hidden = false; $('note').textContent = t[11]; }
+addEventListener('hashchange', () => location.reload());
+</script>
+</body></html>
